@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Omnifood is an AI-pwered food subscription that will make you eat healthy again, 365 days per year."
+      content="Omnifood is an AI-powered food subscription that will make you eat healthy again, 365 days per year."
     />
     <link rel="icon" href="./assets/icons/favicon.png" />
     <link rel="apple-touch-icon" href="./assets/icons/favicon-192.png" />
@@ -35,13 +35,13 @@
           <li>
             <a href="#section--3" class="main-nav-link">Testimonials</a>
           </li>
-          <li><a href="#section--4 " class="main-nav-link">Pricing</a></li>
+          <li><a href="#section--4" class="main-nav-link">Pricing</a></li>
           <li>
             <a href="#section--5" class="main-nav-link nav-cta">Try for free</a>
           </li>
         </ul>
       </nav>
-      <button class="btn-mobile-nav">
+      <button class="btn-mobile-nav" aria-label="Toggle navigation" aria-expanded="false">
         <ion-icon class="icon-mobile-nav" name="menu-outline"></ion-icon>
 
         <ion-icon class="icon-mobile-nav" name="close-outline"></ion-icon>
@@ -474,7 +474,7 @@
               </li>
             </ul>
             <div class="plan-sign-up">
-              <a href="#" class="btn btn--full">Start eating well</a>
+              <a href="#section--5" class="btn btn--full">Start eating well</a>
             </div>
           </div>
 
@@ -503,7 +503,7 @@
               </li>
             </ul>
             <div class="plan-sign-up">
-              <a href="#" class="btn btn--full">Start eating well</a>
+              <a href="#section--5" class="btn btn--full">Start eating well</a>
             </div>
           </div>
         </div>
@@ -560,40 +560,46 @@
                 adipisicing elit. Sunt, fuga?
               </p>
 
-              <form class="cta-form" action="#">
+              <form class="cta-form" name="signup" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+                <input type="hidden" name="form-name" value="signup" />
+                <p hidden><label>Leave this empty: <input name="bot-field" /></label></p>
                 <div>
                   <!-- for the element that has the id full-name -->
                   <label for="full-name">Full Name</label>
                   <input
                     id="full-name"
+                    name="full-name"
                     type="text"
+                    autocomplete="name"
                     placeholder="Hossam Ayman"
                     required
                   />
                 </div>
 
                 <div>
-                  <label for="email">Email adress</label>
+                  <label for="email">Email address</label>
                   <input
                     id="email"
+                    name="email"
+                    autocomplete="email"
                     placeholder="me@example.com"
                     type="email"
                     required
                   />
                 </div>
                 <div>
-                  <label for="select-where">where did you hear from us?</label>
-                  <select id="select-where" required>
-                    <option value="">Please Choose one option</option>
+                  <label for="select-where">Where did you hear from us?</label>
+                  <select id="select-where" name="source" required>
+                    <option value="">Please choose one option</option>
                     <option value="friends">Friends and family</option>
-                    <option value="youtube">Youtube Video</option>
+                    <option value="youtube">YouTube video</option>
                     <option value="podcast">Podcast</option>
-                    <option value="ad">Facebook</option>
+                    <option value="facebook">Facebook</option>
                     <option value="others">Others</option>
                   </select>
                 </div>
 
-                <button class="btn btn--form">Sing up now</button>
+                <button class="btn btn--form">Sign up now</button>
               </form>
             </div>
             <div
@@ -635,7 +641,7 @@
             </li>
           </ul>
           <p class="copyright">
-            Copyright &copy; 2027 by Omnifood, Inc. All rigths reserved
+            Copyright &copy; <span class="year">2026</span> by Omnifood, Inc. All rights reserved
           </p>
         </div>
         <div class="address-col">
@@ -667,7 +673,7 @@
             <li><a class="footer-link" href="#">For Business</a></li>
             <li><a class="footer-link" href="#">About Omnifood</a></li>
             <li><a class="footer-link" href="#">Cooking partners</a></li>
-            <li><a class="footer-link" href="#">Careerers</a></li>
+            <li><a class="footer-link" href="#">Careers</a></li>
           </ul>
         </nav>
         <nav class="nav-col">

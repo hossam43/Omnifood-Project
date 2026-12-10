@@ -1,25 +1,19 @@
 import { ob } from "./intersectionObserver.js";
 
 ///////////////////////////////////////////////////////////
-// // Set current year
-// const yearEl = document.querySelector(".year");
-// const currentYear = new Date().getFullYear();
-// yearEl.textContent = currentYear;
+// Set current year in the footer
+const yearEl = document.querySelector(".year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 ///////////////////////////////////////////////////////////
-// Make mobile navigation work
-
-//Click: btn-mobile-nav
-
-//Add: nav-open
-
-//ON: .header
+// Mobile navigation: toggle .nav-open on .header
 
 const btnNavEl = document.querySelector(".btn-mobile-nav");
 const headerEl = document.querySelector(".header");
 
 btnNavEl.addEventListener("click", () => {
-  headerEl.classList.toggle("nav-open");
+  const open = headerEl.classList.toggle("nav-open");
+  btnNavEl.setAttribute("aria-expanded", String(open));
 });
 
 /////////////////////////////////////////
@@ -28,17 +22,10 @@ btnNavEl.addEventListener("click", () => {
 const sectionHeroEl = document.querySelector(".hero-section");
 const obs = new IntersectionObserver(
   function (entries) {
-    const ent = entries[0];
-    // console.log(ent);
-    if (ent.isIntersecting === false) {
-      document.body.classList.add("sticky");
-    }
-    if (ent.isIntersecting === true) {
-      document.body.classList.remove("sticky");
-    }
+    const [ent] = entries;
+    document.body.classList.toggle("sticky", !ent.isIntersecting);
   },
   {
-    // in the viewport
     root: null,
     threshold: 0,
     rootMargin: "-80px",
@@ -47,8 +34,7 @@ const obs = new IntersectionObserver(
 obs.observe(sectionHeroEl);
 /////////////////////////////////////////
 
-// The Reveal effect
-// the order mater
+// Reveal sections on scroll (options are matched by index, so order matters)
 const allSections = document.querySelectorAll(".section");
 const allSteps = document.querySelectorAll(".step");
 const oneElement = document.querySelector(".testimonials-container");
@@ -69,20 +55,22 @@ const optionsList = [
 ];
 ob(allNodes, "element--hidden", optionsList);
 
-// Implement smooth scrolling
+// Smooth scrolling for every in-page link (nav, buttons, footer)
+// One delegated listener on the document instead of one per link.
+document.addEventListener("click", (e) => {
+  const link = e.target.closest('a[href^="#"]');
+  if (!link) return;
 
-// 1- commen parents
-// 2- child element that will orginate the effect
+  const href = link.getAttribute("href").trim();
+  e.preventDefault();
 
-const delegationClick = (parent, children) => {
-  document.querySelector(parent).addEventListener("click", (e) => {
-    e.preventDefault();
-    const id = e.target.getAttribute("href");
-    // Matching
-    if (e.target.classList.contains(children)) {
-      document.querySelector(id).scrollIntoView({ behavior: "smooth" });
-    }
-  });
-};
+  if (href === "#") {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } else {
+    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+  }
 
-delegationClick(".main-nav", "main-nav-link");
+  // Close the mobile navigation after choosing a link
+  headerEl.classList.remove("nav-open");
+  btnNavEl.setAttribute("aria-expanded", "false");
+});
